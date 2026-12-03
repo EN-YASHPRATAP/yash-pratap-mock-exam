@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="author" content="Yash Pratap" />
+<meta name="description" content="Yash Pratap — Aptitude + Communication Mock Exam. 100 marks, 90 minutes: Aptitude, Communication and Essay Writing." />
+<meta property="og:title" content="Yash Pratap — Aptitude + Communication Mock Exam" />
+<meta property="og:description" content="Yash Pratap's full mock test — Aptitude (70) + Communication (20) + Essay (10), 90 minutes." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231F3864'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='26' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EYP%3C/text%3E%3C/svg%3E" />
+<title>Yash Pratap — Aptitude + Communication Mock Exam</title>
+<style>
+:root{
+  --bg:#ffffff; --ink:#191d24; --muted:#4c5563; --card:#f6f8fb; --card2:#eef3ea;
+  --line:#cfd8e6; --navy:#1F3864; --navy-ink:#ffffff; --green:#2E5B34; --gold:#B8860B;
+  --gold-bg:#fdf3d7; --red:#b3261e; --red-bg:#fdecea; --green-bg:#e6f2e4;
+  --opt-sel:#e8eef7; --shadow:0 2px 10px rgba(31,56,100,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#12151d; --ink:#eef1f7; --muted:#a9b3c4; --card:#1a1f2b; --card2:#1d2a1e;
+    --line:#39445c; --navy:#8fb0e8; --navy-ink:#0e1420; --gold-bg:#3a2f10; --red:#ff8a80; --red-bg:#3a1714;
+    --green-bg:#1d3320; --opt-sel:#24334f; --shadow:0 2px 10px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Liberation Sans","DejaVu Sans",Arial,sans-serif;font-size:17px;line-height:1.55}
+h1,h2,h3{font-family:"Liberation Serif","DejaVu Serif",Georgia,serif;color:var(--navy);margin:0 0 .4em}
+@media (prefers-color-scheme: dark){h1,h2,h3{color:#b9cdf2}}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 16px 48px}
+button{font:inherit;cursor:pointer;min-height:44px;padding:10px 18px;border-radius:8px;border:2px solid var(--navy);background:var(--navy);color:var(--navy-ink);font-weight:700}
+button.ghost{background:transparent;color:var(--navy)}
+@media (prefers-color-scheme: dark){button.ghost{color:#b9cdf2}button{border-color:#8fb0e8}}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+button.green{background:var(--green);border-color:var(--green);color:#fff}
+button.small{min-height:38px;padding:6px 12px;font-size:.92rem}
+.hidden{display:none !important}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}}
+table.spec{width:100%;border-collapse:collapse;font-size:1rem}
+table.spec th,table.spec td{border:1px solid var(--line);padding:9px 10px;text-align:left}
+table.spec th{background:var(--navy);color:var(--navy-ink)}
+@media (max-width:640px){
+  table.spec,table.spec tbody,table.spec tr,table.spec td{display:block;width:100%}
+  table.spec tr{margin-bottom:12px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
+  table.spec tr:first-child{display:none}
+  table.spec td{border:none;border-bottom:1px solid var(--line);padding:9px 12px}
+  table.spec td:last-child{border-bottom:none}
+}
+ul.inst{margin:.4em 0;padding-left:1.3em}
+ul.inst li{margin:.35em 0}
+.hint{color:var(--muted);font-size:.95rem}
+.note{font-size:.9rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px;margin-top:14px}
+video.cam{width:100%;aspect-ratio:4/3;background:#000;border-radius:8px;object-fit:cover;display:block}
+.meterwrap{height:16px;background:var(--line);border-radius:8px;overflow:hidden;margin-top:6px}
+.meterbar{height:100%;width:0%;background:var(--green);transition:width .08s linear}
+.statusline{font-weight:700;margin:6px 0 0}
+.ok{color:var(--green)} .bad{color:var(--red)}
+.helpbox{background:var(--gold-bg);border:1px solid var(--gold);border-radius:8px;padding:12px 14px;margin-top:12px}
+/* Exam layout */
+.examhead{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:2px solid var(--navy);padding:10px 0 8px}
+.examhead .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.timer{font-family:"Liberation Serif",Georgia,serif;font-size:1.7rem;font-weight:700;color:var(--navy);background:var(--card);border:2px solid var(--navy);border-radius:8px;padding:2px 16px;min-width:150px;text-align:center}
+@media (prefers-color-scheme: dark){.timer{color:#b9cdf2}}
+.timer.low{color:#fff;background:var(--red);border-color:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.75}}
+@media (prefers-reduced-motion: reduce){.timer.low{animation:none}}
+.progresswrap{flex:1 1 220px;min-width:180px}
+.progressbar{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.progressfill{height:100%;background:var(--green);width:0%}
+.tabcount{font-weight:700;background:var(--gold-bg);border:1px solid var(--gold);border-radius:8px;padding:8px 12px}
+.sectabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.sectabs button{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+@media (prefers-color-scheme: dark){.sectabs button{color:#b9cdf2}}
+.sectabs button.active{background:var(--navy);color:var(--navy-ink)}
+.examgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+@media (max-width:900px){.examgrid{grid-template-columns:1fr}}
+.qmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.chip{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.85rem;font-weight:700;background:var(--navy);color:var(--navy-ink)}
+.chip.topic{background:var(--card2);color:var(--green);border:1px solid var(--green)}
+.chip.marks{background:var(--gold-bg);color:var(--gold);border:1px solid var(--gold)}
+.qtext{font-size:1.22rem;font-weight:700;margin:6px 0 16px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:13px 14px;margin:0 0 10px;font-weight:400;min-height:52px}
+.opt:hover{border-color:var(--navy)}
+.opt.sel{border-color:var(--navy);background:var(--opt-sel);font-weight:700}
+.opt .letter{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:2px solid var(--navy);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:700}
+@media (prefers-color-scheme: dark){.opt .letter{color:#b9cdf2}}
+.opt.sel .letter{background:var(--navy);color:var(--navy-ink)}
+.qnav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:16px}
+.qnav .left,.qnav .right{display:flex;gap:10px;flex-wrap:wrap}
+.flagbtn.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.palette{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.pal{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:7px;min-height:40px;padding:2px 0;font-size:.9rem;font-weight:700;text-align:center}
+.pal.answered{background:var(--green);border-color:var(--green);color:#fff}
+.pal.flagged{background:var(--gold);border-color:var(--gold);color:#fff}
+.pal.current{outline:3px solid var(--navy);outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:.85rem;margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.sw{width:16px;height:16px;border-radius:4px;border:2px solid var(--line);display:inline-block}
+.sw.g{background:var(--green);border-color:var(--green)} .sw.a{background:var(--gold);border-color:var(--gold)} .sw.n{background:var(--navy)}
+.banner{background:var(--red-bg);border:2px solid var(--red);color:var(--red);border-radius:10px;padding:12px 14px;margin:12px 0;font-weight:700;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99;background:var(--red);color:#fff;font-weight:700;padding:13px 20px;border-radius:10px;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:80;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal{background:var(--bg);color:var(--ink);border-radius:12px;max-width:480px;width:100%;padding:22px;box-shadow:var(--shadow)}
+textarea{width:100%;min-height:260px;font:inherit;padding:12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
+.topicpick{display:block;width:100%;text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 10px;font-weight:400;min-height:48px}
+.topicpick.sel{border-color:var(--navy);background:var(--opt-sel);font-weight:700}
+.wc{font-weight:700}
+.wc.good{color:var(--green)} .wc.low{color:var(--gold)}
+.scorecards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:16px 0}
+.scorecard{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--navy);border-radius:10px;padding:14px;text-align:center}
+.scorecard .big{font-family:"Liberation Serif",Georgia,serif;font-size:2rem;font-weight:700;color:var(--navy)}
+@media (prefers-color-scheme: dark){.scorecard .big{color:#b9cdf2}}
+.reviewitem{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0 0 12px;background:var(--bg)}
+.reviewitem .rq{font-weight:700}
+.ansline{margin:.3em 0}
+.ansline.right{color:var(--green);font-weight:700}
+.ansline.wrong{color:var(--red);font-weight:700}
+.expl{background:var(--card2);border-radius:8px;padding:8px 12px;margin-top:8px;font-size:.95rem}
+.essaybox{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.sidecam{position:sticky;top:110px}
+@media (max-width:900px){.sidecam{position:static}}
+.chipoff{display:inline-block;padding:3px 10px;border-radius:20px;font-size:.82rem;font-weight:700;background:var(--card);color:var(--muted);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ============ SETUP SCREEN ============ -->
+<section id="screen-setup">
+  <h1 style="font-size:2rem">Aptitude + Communication Mock Exam</h1>
+  <p style="margin:-2px 0 10px;font-weight:700;color:var(--navy)"><span class="chip">Candidate: Yash Pratap</span></p>
+  <p style="font-size:1.08rem;margin-top:0">Full mock test — bilkul real exam jaisa. Pehle instructions dhyaan se padho, phir exam start karo. Camera + mic sirf optional proctoring ke liye hai.</p>
+
+  <div class="card" style="margin-bottom:16px">
+    <h2>Exam Structure — Total 100 Marks · Time: 90 Minutes</h2>
+    <div style="overflow-x:auto">
+    <table class="spec">
+      <tr><th>Section</th><th>Questions</th><th>Marks</th><th>Topics</th></tr>
+      <tr><td><strong>A — Aptitude</strong></td><td>35 MCQs</td><td>35 × 2 = <strong>70</strong></td><td>Number System, Average, Clock, Calendar, Percentage, Profit-Loss &amp; Discount, Direction Sense + Blood Relation (5 each)</td></tr>
+      <tr><td><strong>B — Communication</strong></td><td>20 MCQs</td><td>20 × 1 = <strong>20</strong></td><td>Active &amp; Passive Voice, Subject-Verb Agreement, Tenses, Workplace Etiquette (5 each)</td></tr>
+      <tr><td><strong>C — Essay Writing</strong></td><td>1 essay (3 topics me se 1 choose karo)</td><td><strong>10</strong></td><td>150–200 words target · Rubric: Content 4, Language 3, Structure 3</td></tr>
+    </table>
+    </div>
+    <ul class="inst">
+      <li>Ek time pe <strong>ek hi question</strong> dikhega. Next / Previous se aage-peeche ja sakte ho, aur right side ki <strong>palette</strong> se kisi bhi question pe seedha jump kar sakte ho.</li>
+      <li>Koi question baad me karna ho to <strong>Mark for Review</strong> dabao — palette me wo gold colour ho jayega.</li>
+      <li><strong>Timer 90 minute</strong> ka hai. Time khatam hote hi exam <strong>auto-submit</strong> ho jayega. Last 10 minute me timer laal ho jayega.</li>
+      <li><strong>Tab switch ya window minimise mat karo</strong> — har tab switch count hoga aur screen pe dikhega.</li>
+      <li>Camera + mic <strong>optional</strong> hai — chaaho to proctoring ke liye on kar sakte ho. Na ho to bhi exam bina kisi rukawat ke chalega.</li>
+      <li>Essay <strong>auto-check nahi</strong> hoga — result me "to be evaluated" dikhega. Baaki dono sections ka score turant milega.</li>
+      <li>Koi negative marking nahi hai — har question attempt karna!</li>
+    </ul>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <h2>Step 1 — Camera + Mic (Optional)</h2>
+      <p class="hint" style="margin-top:0">Chaaho to proctoring ke liye camera + mic on kar sakte ho. Nahi bhi karo to exam bilkul normal chalega — koi rukawat nahi.</p>
+      <div id="setupProctor" class="hidden">
+        <video id="setupVideo" class="cam" autoplay playsinline muted></video>
+        <p style="margin:.6em 0 .2em"><strong>🎤 Mic level:</strong> kuch bolo aur bar hilti hui dekho</p>
+        <div class="meterwrap"><div class="meterbar" id="setupMeter"></div></div>
+        <p class="statusline" id="camStatus"><span class="ok">Camera on ✓</span></p>
+      </div>
+      <p id="camOffChip" style="margin:.4em 0 0"><span class="chipoff">Camera off</span></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <button id="btnEnable" type="button">Enable Camera &amp; Mic</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Step 2 — Exam Start Karo</h2>
+      <p>Jab ready ho, Start dabao — camera/mic ho ya na ho, exam turant shuru hoga. Dhyaan do — start dabate hi <strong>90-minute timer</strong> shuru ho jayega.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button id="btnFullscreen" type="button" class="ghost">⛶ Fullscreen Karo (optional)</button>
+        <button id="btnStart" type="button" class="green">Start Exam →</button>
+      </div>
+      <p class="note"><strong>Ek honest baat:</strong> ye browser-level proctoring hai, lockdown app nahi. Agar camera/mic on karo to ye preview dikhata hai aur tab switches gin-ta hai, lekin dusri apps ko block nahi kar sakta aur cheating ko 100% rok nahi sakta. Asli discipline tumhari khud ki hai. Poora exam tumhare browser me hi chalta hai — kuch bhi kisi server pe upload ya save nahi hota.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXAM SCREEN ============ -->
+<section id="screen-exam" class="hidden">
+  <div class="examhead">
+    <div class="row">
+      <div class="timer" id="timer">90:00</div>
+      <div class="progresswrap">
+        <div style="font-weight:700;margin-bottom:4px"><span id="progText">0 / 56 answered</span></div>
+        <div class="progressbar"><div class="progressfill" id="progFill"></div></div>
+      </div>
+      <span class="chip">Candidate: Yash Pratap</span>
+      <div class="tabcount">⚠ Tab switches: <span id="tabCount">0</span></div>
+      <button id="btnSubmitTop" type="button" class="gold">Submit Exam</button>
+    </div>
+  </div>
+
+  <div class="sectabs" role="tablist">
+    <button type="button" id="tabA">Section A — Aptitude (35)</button>
+    <button type="button" id="tabB">Section B — Communication (20)</button>
+    <button type="button" id="tabC">Section C — Essay</button>
+  </div>
+
+  <div class="examgrid">
+    <div class="card" id="qCard">
+      <div class="qmeta">
+        <span class="chip" id="qSection">Section A</span>
+        <span class="chip topic" id="qTopic">Number System</span>
+        <span class="chip marks" id="qMarks">2 marks</span>
+        <span style="font-weight:700" id="qNum">Question 1 of 55</span>
+      </div>
+
+      <div id="mcqArea">
+        <p class="qtext" id="qText"></p>
+        <div id="optList"></div>
+      </div>
+
+      <div id="essayArea" class="hidden">
+        <p class="qtext">Choose ONE topic and write your essay (target: 150–200 words).</p>
+        <div id="topicList"></div>
+        <textarea id="essayText" placeholder="Yahan apna essay likho… introduction, main points, conclusion — teeno rakho."></textarea>
+        <p>Word count: <span class="wc low" id="wordCount">0 words</span> <span class="hint">(target 150–200 words)</span></p>
+        <div class="expl"><strong>Marking rubric (10 marks):</strong> Content — 4 marks · Language (grammar &amp; vocabulary) — 3 marks · Structure (intro, body, conclusion) — 3 marks. Essay auto-score nahi hoga; result me "to be evaluated" dikhega.</div>
+      </div>
+
+      <div class="qnav">
+        <div class="left">
+          <button type="button" id="btnPrev" class="ghost">← Previous</button>
+          <button type="button" id="btnClear" class="ghost">Clear Response</button>
+        </div>
+        <div class="right">
+          <button type="button" id="btnFlag" class="gold flagbtn">🚩 Mark for Review</button>
+          <button type="button" id="btnNext">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card sidecam">
+        <h3 style="margin-bottom:8px">Proctoring</h3>
+        <div id="examProctor" class="hidden">
+          <video id="examVideo" class="cam" autoplay playsinline muted></video>
+          <p style="margin:.6em 0 .2em"><strong>🎤 Mic level</strong></p>
+          <div class="meterwrap"><div class="meterbar" id="examMeter"></div></div>
+        </div>
+        <p id="examCamOffChip" style="margin:.2em 0 .6em"><span class="chipoff">Camera off</span></p>
+        <button type="button" id="btnExamEnable" class="ghost small">Enable Camera &amp; Mic</button>
+        <h3 style="margin:16px 0 8px">Question Palette</h3>
+        <div style="font-weight:700;margin:6px 0 4px">Section A</div>
+        <div class="palette" id="palA"></div>
+        <div style="font-weight:700;margin:10px 0 4px">Section B</div>
+        <div class="palette" id="palB"></div>
+        <div style="font-weight:700;margin:10px 0 4px">Section C</div>
+        <div class="palette" id="palC" style="grid-template-columns:repeat(7,1fr)"></div>
+        <div class="legend">
+          <span><i class="sw g"></i> Answered</span>
+          <span><i class="sw a"></i> Marked for review</span>
+          <span><i class="sw"></i> Not answered</span>
+          <span><i class="sw n"></i> Current (outline)</span>
+        </div>
+        <button type="button" id="btnSubmitSide" class="gold" style="width:100%;margin-top:14px">Submit Exam</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULT SCREEN ============ -->
+<section id="screen-result" class="hidden">
+  <h1 style="font-size:2rem">Result</h1>
+  <p style="margin:-2px 0 10px;font-weight:700;color:var(--navy)"><span class="chip">Candidate: Yash Pratap</span></p>
+  <p id="resultMsg" style="font-size:1.1rem"></p>
+  <div class="scorecards">
+    <div class="scorecard"><div>Section A — Aptitude</div><div class="big" id="scoreA">0 / 70</div><div class="hint" id="scoreADetail"></div></div>
+    <div class="scorecard"><div>Section B — Communication</div><div class="big" id="scoreB">0 / 20</div><div class="hint" id="scoreBDetail"></div></div>
+    <div class="scorecard"><div>Section C — Essay</div><div class="big" style="font-size:1.25rem;padding-top:10px">To be evaluated</div><div class="hint">10 marks pending</div></div>
+    <div class="scorecard"><div>Total Scored (A + B)</div><div class="big" id="scoreTotal">0 / 90</div><div class="hint" id="scorePct"></div></div>
+  </div>
+  <div class="card" style="margin-bottom:16px">
+    <h2>Exam Summary</h2>
+    <p id="summaryLine" style="margin:.2em 0"></p>
+    <p class="hint" style="margin:.2em 0">Final total /100 tabhi milega jab essay evaluate ho jayega (A + B ka scored total abhi /90 hai, essay ke 10 marks pending hain).</p>
+  </div>
+
+  <h2>Your Essay</h2>
+  <div class="card" style="margin-bottom:18px">
+    <p style="margin-top:0"><strong>Topic:</strong> <span id="essayTopicShown">—</span> · <strong>Word count:</strong> <span id="essayWcShown">0</span></p>
+    <div class="essaybox" id="essayShown">(No essay written)</div>
+    <p class="hint">Status: <strong>To be evaluated</strong> — Content 4 + Language 3 + Structure 3 = 10 marks.</p>
+  </div>
+
+  <h2>Review — Saare Answers + Explanations</h2>
+  <div id="reviewList"></div>
+  <button type="button" id="btnRetake" class="green" style="margin-top:10px">↻ Retake Exam</button>
+</section>
+
+<footer style="margin-top:36px;border-top:1px solid var(--line);padding-top:14px;text-align:center" class="hint">Yash Pratap · Aptitude + Communication Mock Exam</footer>
+</div>
+
+<div id="toast" class="hidden"></div>
+
+<div id="submitModal" class="modal-bg hidden">
+  <div class="modal">
+    <h2>Submit kar dein?</h2>
+    <p id="submitCounts"></p>
+    <p class="hint">Submit ke baad answers change nahi honge. Essay evaluate baad me hoga.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+      <button type="button" id="btnCancelSubmit" class="ghost">← Back to Exam</button>
+      <button type="button" id="btnConfirmSubmit" class="green">Yes, Submit</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= QUESTION BANK (verbatim from workbook) ================= */
+var A_TOPICS=["Number System","Average","Clock","Calendar","Percentage","Profit-Loss & Discount","Direction Sense + Blood Relation"];
+var B_TOPICS=["Active and Passive Voice","Subject-Verb Agreement","Tenses","Workplace Etiquette"];
+var QA=[
+["If 123X457 is divisible by 3, find the value of X.",["2","5","8","2, 5 or 8"],3,"Digit sum 22 + X must be divisible by 3, so X = 2, 5 or 8."],
+["How many factors does 1280 have? (1280 = 2⁸ × 5)",["16","18","20","24"],1,"(8+1)(1+1) = 18."],
+["Find the number of trailing zeroes in 137!",["27","31","33","35"],2,"floor(137/5) + floor(137/25) + floor(137/125) = 27 + 5 + 1 = 33."],
+["Six bells toll together at intervals of 2, 4, 6, 8, 10 and 12 seconds. In 30 minutes, how many times do they toll together?",["14","15","16","18"],2,"LCM = 120 s; 1800/120 + 1 = 16."],
+["The ratio of two numbers is 2:3 and their LCM is 54. Find the sum of the two numbers.",["36","40","45","54"],2,"Numbers are 2k and 3k; LCM 6k = 54 gives k = 9, so numbers are 18 and 27; sum = 45."],
+["What is the average of the first 40 natural numbers?",["20","20.5","21","21.5"],1,"(n+1)/2 = 41/2 = 20.5."],
+["What is the average of the first 20 multiples of 7?",["70","73.5","77","80.5"],1,"7 × 21/2 = 73.5."],
+["The average of 25 numbers is 18. The average of the first 12 numbers is 14 and of the last 12 numbers is 17. Find the 13th number.",["72","75","78","81"],2,"25×18 − 12×14 − 12×17 = 450 − 168 − 204 = 78."],
+["A batsman scores 87 runs in his 17th innings, increasing his average by 3 runs. Find his average after the 17th innings.",["36","39","42","45"],1,"New average = 87 − 3 × 16 = 39."],
+["The average weight of 10 oarsmen increases by 1.8 kg when one crew member weighing 53 kg is replaced by a new man. Find the new man's weight.",["68 kg","71 kg","74 kg","77 kg"],1,"53 + 10 × 1.8 = 71 kg."],
+["What is the angle between the hands of a clock at 6:15?",["90°","95°","97.5°","100°"],2,"|30×6 − 5.5×15| = |180 − 82.5| = 97.5°."],
+["What is the angle between the hands of a clock at 5:40?",["70°","80°","60°","75°"],0,"|30×5 − 5.5×40| = |150 − 220| = 70°."],
+["How many times do the hands of a clock coincide in a day (24 hours)?",["11","22","24","44"],1,"They coincide 11 times in 12 hours, so 22 times in 24 hours."],
+["How many times are the hands of a clock at a right angle in a day?",["22","24","44","48"],2,"Right angles occur 22 times in 12 hours, so 44 times in 24 hours."],
+["What is the mirror image of a clock showing 9:30?",["2:30","3:30","9:30","8:30"],0,"Mirror time = 11:60 − 9:30 = 2:30."],
+["Today is Thursday. What day will it be after 59 days?",["Friday","Saturday","Sunday","Monday"],2,"59 mod 7 = 3; Thursday + 3 days = Sunday."],
+["How many leap years are there in the first 300 years?",["70","71","72","75"],2,"300/4 − 300/100 = 75 − 3 = 72."],
+["How many times does the 29th day of the month occur in 400 consecutive years?",["4400","4497","4500","4496"],1,"11 × 400 + 97 leap years = 4497."],
+["Which dates were Sundays in July 1976?",["3, 10, 17, 24","4, 11, 18, 25","5, 12, 19, 26","1, 8, 15, 22"],1,"1 July 1976 was a Thursday, so the first Sunday was the 4th."],
+["Which year between 2015 and 2030 has the same calendar as 2015?",["2021","2026","2027","2028"],1,"2015 is a non-leap year, so its calendar repeats after 11 years."],
+["What is 37.5% of 488?",["180","183","186","192"],1,"0.375 × 488 = 183."],
+["A salary is increased by 20%. By what percentage must the new salary be decreased to restore the original salary?",["20%","16.66%","15%","18%"],1,"20/120 × 100 = 16.66%."],
+["A got 20% more marks than B and 30% less than C. If B got 175 marks, how many marks did C get?",["250","280","300","320"],2,"A = 1.2 × 175 = 210; C = 210/0.7 = 300."],
+["The price of land falls by 12% and production falls by 4%. What is the total effect on revenue?",["Loss of 16%","Loss of 15.52%","Loss of 14%","Loss of 12%"],1,"0.88 × 0.96 = 0.8448, a loss of 15.52%."],
+["A got 37.5% less marks than B. By what percentage are B's marks more than A's?",["50%","60%","37.5%","62.5%"],1,"Let B = 100, then A = 62.5; (37.5/62.5) × 100 = 60%."],
+["Buy 3 articles for Rs 5 and sell 5 articles for Rs 8. What is the profit or loss percentage?",["4% profit","4% loss","5% loss","6% profit"],1,"CP/article = Rs 1.67, SP/article = Rs 1.60, so loss = 4%."],
+["The cost price of 40 articles is equal to the selling price of 50 articles. What is the profit or loss percentage?",["25% profit","20% loss","20% profit","25% loss"],1,"(40 − 50)/50 × 100 = −20%."],
+["An article is sold at 20% profit. If it were sold for Rs 300 less, it would be sold at 10% loss. What should be the selling price to gain 25%?",["Rs 1,000","Rs 1,200","Rs 1,250","Rs 1,300"],2,"0.3 × CP = 300, so CP = Rs 1,000; SP for 25% gain = 1.25 × 1000 = Rs 1,250."],
+["A 10% discount gives a 20% gain. What gain would there be if the discount were 20%?",["5%","6.67%","10%","8%"],1,"CP = 100 gives MP = 133.33; at 20% discount SP = 106.67, a gain of 6.67%."],
+["Two successive discounts of 50% and 60% are given. What is the net change in price?",["110% reduction","80% reduction","70% reduction","55% reduction"],1,"(1 − 0.5)(1 − 0.6) = 0.2, so net discount = 80%."],
+["Tom walks 60 m North, turns right and walks 16 m, then turns right and walks 48 m. How far is he from his starting point?",["16 m","20 m","24 m","28 m"],1,"Net North = 12 m, net East = 16 m; distance = √(12² + 16²) = 20 m."],
+["Y is East of X, X is North of Z, and P is South of Z. In which direction of Y is P?",["South","South-West","North-East","None of these"],3,"P is south-west of Y, but South-West is not among the options."],
+["In the morning, Sita and Geeta stand back to back. Sita's shadow falls on her right. Which direction is Geeta facing?",["South","East","North","West"],2,"Morning sun is in the East, so shadows fall West; Sita's right is West, so Sita faces South and Geeta faces North."],
+["A and B are brothers. C and D are sisters. A's son is D's brother. How is B related to C?",["Father","Brother","Uncle","Cousin"],2,"C is A's daughter, so B, A's brother, is C's uncle."],
+["If X is the brother of the son of Y's son, how is X related to Y?",["Son","Nephew","Grandson","Cousin"],2,"Y's son's son is Y's grandson; X, his brother, is also Y's grandson."]
+];
+var QB=[
+["Choose the correct passive form: \u201CShe writes a letter.\u201D",["A letter is written by her.","A letter was written by her.","A letter is being written by her.","A letter has been written by her."],0,"Simple present becomes is + past participle."],
+["Choose the correct passive form: \u201CThe cat chased the mouse.\u201D",["The mouse is chased by the cat.","The mouse was chased by the cat.","The mouse has been chased by the cat.","The mouse is being chased by the cat."],1,"Simple past becomes was + past participle."],
+["Choose the correct passive form: \u201CThey are building a new bridge.\u201D",["A new bridge is built by them.","A new bridge was built by them.","A new bridge is being built by them.","A new bridge has been built by them."],2,"Present continuous becomes is being + past participle."],
+["Choose the correct passive form: \u201CWho broke the window?\u201D",["By whom was the window broken?","Who was the window broken by?","By whom is the window broken?","The window was broken by who?"],0,"A wh-question in passive uses \u201CBy whom + was/were + past participle\u201D."],
+["Choose the correct passive form of the request: \u201CPlease close the door.\u201D",["Let the door be closed.","The door is closed by you.","You are requested to close the door.","Both (a) and (c)"],3,"An imperative request can be passivised as \u201CLet the door be closed\u201D or \u201CYou are requested to close the door\u201D."],
+["Neither of the answers ___ correct.",["are","is","were","have been"],1,"\u201CNeither\u201D is singular, so it takes a singular verb."],
+["One of the students ___ absent today.",["are","is","were","have been"],1,"\u201COne of\u201D takes a singular verb."],
+["Bread and butter ___ my favourite breakfast.",["are","is","were","have"],1,"\u201CBread and butter\u201D is treated as one single dish, so the verb is singular."],
+["Each of the boys ___ given a prize.",["were","are","was","have been"],2,"\u201CEach\u201D is singular."],
+["The committee ___ unanimous in its decision.",["is","are","were","have been"],0,"A committee acting as one unit takes a singular verb."],
+["I ___ in Delhi since 2015.",["live","am living","have been living","lived"],2,"\u201CSince + a point of time\u201D with an action still continuing needs the present perfect continuous."],
+["By the time you arrive, I ___ my work.",["will finish","will have finished","finish","am finishing"],1,"An action completed before a future point needs the future perfect."],
+["He ___ television when I called him last night.",["watches","is watching","was watching","has watched"],2,"An ongoing action interrupted by a past event needs the past continuous."],
+["She ___ to school every day.",["go","goes","is going","went"],1,"A habitual action needs the simple present, and \u201Cshe\u201D takes \u201Cgoes\u201D."],
+["If it rains tomorrow, we ___ at home.",["stay","stayed","will stay","would stay"],2,"First conditional (a real possibility) uses will + base verb."],
+["What is the most appropriate way to begin a formal email to a senior manager you have never met?",["\u201CHi there!\u201D","\u201CDear Mr. Sharma,\u201D","\u201CYo!\u201D","\u201CHello, dude!\u201D"],1,"A formal email uses \u201CDear Mr./Ms.\u201D followed by the surname."],
+["You realise you will be 10 minutes late for an important team meeting. What is the best thing to do?",["Say nothing and slip in quietly","Message the organiser in advance, apologise briefly, and join as soon as possible","Skip the meeting entirely","Ask a colleague to cover for you without telling anyone"],1,"Informing in advance shows respect for everyone's time."],
+["During a video conference, what should you do when you are not speaking?",["Keep your microphone on so everyone hears you","Keep your microphone muted and unmute only to speak","Turn off your camera and leave the meeting","Type in the chat continuously"],1,"Staying muted prevents background noise from disturbing the meeting."],
+["A colleague shares their personal phone number with you in confidence. What should you do?",["Share it with the team group so everyone can reach them","Keep it private and use it only for work-related contact with their permission","Post it on the company notice board","Save it and share it only with your close friends"],1,"Personal information shared in confidence must not be passed on without consent."],
+["Your manager gives you critical feedback on your work. What is the most professional response?",["Argue immediately and defend yourself","Listen calmly, thank them, and ask for specific suggestions to improve","Ignore the feedback completely","Complain about the manager to your teammates"],1,"Feedback is meant to help you improve; responding calmly and asking for specifics is professional."]
+];
+var ESSAY_TOPICS=["The role of AI in modern workplaces","Why communication skills matter for engineers","Remote work: boon or bane?"];
+var LETTERS=["a","b","c","d"];
+
+/* ================= STATE ================= */
+var TOTAL_ITEMS=56, MCQ_COUNT=55;
+var answers=[], flagged=[], current=0, essayTopic=-1;
+for(var i=0;i<MCQ_COUNT;i++){answers.push(null);flagged.push(false);}
+var essayFlagged=false;
+var stream=null, audioCtx=null, analyser=null, micRAF=null;
+var mediaReady=false, examRunning=false, submitted=false;
+var timeLeft=90*60, timerInt=null, tabSwitches=0, lastBlurAt=0;
+
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function wordCount(t){var m=t.trim().match(/\S+/g);return m?m.length:0;}
+
+/* ================= MEDIA / PROCTORING ================= */
+function startMicMeter(){
+  if(!stream) return;
+  try{
+    if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended") audioCtx.resume();
+    var src=audioCtx.createMediaStreamSource(stream);
+    analyser=audioCtx.createAnalyser(); analyser.fftSize=256;
+    src.connect(analyser);
+    var data=new Uint8Array(analyser.frequencyBinCount);
+    function loop(){
+      if(!analyser) return;
+      analyser.getByteFrequencyData(data);
+      var sum=0; for(var j=0;j<data.length;j++) sum+=data[j];
+      var pct=Math.min(100,Math.round(sum/data.length*2.2));
+      var s=$("setupMeter"), e=$("examMeter");
+      if(s) s.style.width=pct+"%";
+      if(e) e.style.width=pct+"%";
+      micRAF=requestAnimationFrame(loop);
+    }
+    loop();
+  }catch(err){/* mic meter optional */}
+}
+function setProctorOff(){
+  mediaReady=false;
+  var sp=$("setupProctor"); if(sp) sp.classList.add("hidden");
+  var chip=$("camOffChip"); if(chip) chip.classList.remove("hidden");
+  var ep=$("examProctor"); if(ep) ep.classList.add("hidden");
+  var echip=$("examCamOffChip"); if(echip) echip.classList.remove("hidden");
+  var eb=$("btnExamEnable"); if(eb) eb.classList.remove("hidden");
+}
+function setProctorOn(){
+  mediaReady=true;
+  var sp=$("setupProctor"); if(sp) sp.classList.remove("hidden");
+  var chip=$("camOffChip"); if(chip) chip.classList.add("hidden");
+  var ep=$("examProctor"); if(ep) ep.classList.remove("hidden");
+  var echip=$("examCamOffChip"); if(echip) echip.classList.add("hidden");
+  var eb=$("btnExamEnable"); if(eb) eb.classList.add("hidden");
+}
+function watchTracks(){
+  if(!stream) return;
+  stream.getTracks().forEach(function(tr){
+    tr.onended=function(){
+      if(examRunning && !submitted){
+        setProctorOff();
+        showToast("Camera band ho gaya hai — exam bina camera ke jaari rahega.", false);
+      } else {
+        setProctorOff();
+      }
+    };
+  });
+}
+function requestMedia(isReconnect){
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    setProctorOff();
+    return;
+  }
+  navigator.mediaDevices.getUserMedia({video:true,audio:true}).then(function(st){
+    stream=st;
+    var sv=$("setupVideo"); if(sv) sv.srcObject=st;
+    var ev=$("examVideo"); if(ev) ev.srcObject=st;
+    setProctorOn();
+    startMicMeter(); watchTracks(); updateStartBtn();
+    if(isReconnect) showToast("Camera + Mic reconnect ho gaya ✓", false);
+  }).catch(function(err){
+    /* Silent: no error text, no warning — exam runs without proctoring. */
+    setProctorOff();
+    updateStartBtn();
+  });
+}
+function updateStartBtn(){
+  var b=$("btnStart"); if(b) b.disabled=false;
+}
+
+/* ================= TOAST ================= */
+var toastTimer=null;
+function showToast(msg, isWarn){
+  var t=$("toast"); t.textContent=msg;
+  t.style.background = isWarn===false ? "#2E5B34" : "#b3261e";
+  t.classList.remove("hidden");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.add("hidden");},3500);
+}
+
+/* ================= EXAM FLOW ================= */
+function buildPalette(){
+  var palA=$("palA"), palB=$("palB"), palC=$("palC");
+  palA.innerHTML=""; palB.innerHTML=""; palC.innerHTML="";
+  var k, b;
+  for(k=0;k<35;k++){ b=document.createElement("button"); b.type="button"; b.className="pal"; b.textContent=(k+1); b.setAttribute("data-idx",k); palA.appendChild(b); }
+  for(k=0;k<20;k++){ b=document.createElement("button"); b.type="button"; b.className="pal"; b.textContent=(k+1); b.setAttribute("data-idx",35+k); palB.appendChild(b); }
+  b=document.createElement("button"); b.type="button"; b.className="pal"; b.textContent="✎"; b.setAttribute("data-idx",55); palC.appendChild(b);
+  var pals=document.querySelectorAll(".pal");
+  for(k=0;k<pals.length;k++){ pals[k].addEventListener("click",function(){ goTo(parseInt(this.getAttribute("data-idx"),10)); }); }
+}
+function buildTopics(){
+  var tl=$("topicList"); tl.innerHTML="";
+  ESSAY_TOPICS.forEach(function(t,idx){
+    var b=document.createElement("button"); b.type="button"; b.className="topicpick"; b.textContent=(idx+1)+". "+t;
+    b.addEventListener("click",function(){ essayTopic=idx; renderQuestion(); });
+    tl.appendChild(b);
+  });
+}
+function isAnswered(idx){
+  if(idx===55) return wordCount($("essayText").value)>0;
+  return answers[idx]!==null;
+}
+function isFlagged(idx){ return idx===55 ? essayFlagged : flagged[idx]; }
+function answeredCount(){
+  var c=0; for(var i=0;i<MCQ_COUNT;i++) if(answers[i]!==null) c++;
+  if(wordCount($("essayText").value)>0) c++;
+  return c;
+}
+function refreshPalette(){
+  var pals=document.querySelectorAll(".pal");
+  for(var k=0;k<pals.length;k++){
+    var idx=parseInt(pals[k].getAttribute("data-idx"),10);
+    pals[k].classList.toggle("answered", isAnswered(idx) && !isFlagged(idx));
+    pals[k].classList.toggle("flagged", isFlagged(idx));
+    pals[k].classList.toggle("current", idx===current);
+  }
+  var c=answeredCount();
+  $("progText").textContent=c+" / "+TOTAL_ITEMS+" answered";
+  $("progFill").style.width=(c/TOTAL_ITEMS*100)+"%";
+}
+function renderQuestion(){
+  var isEssay = current===55;
+  $("mcqArea").classList.toggle("hidden", isEssay);
+  $("essayArea").classList.toggle("hidden", !isEssay);
+  $("btnClear").classList.toggle("hidden", isEssay);
+  $("tabA").classList.toggle("active", current<35);
+  $("tabB").classList.toggle("active", current>=35 && current<55);
+  $("tabC").classList.toggle("active", isEssay);
+  var fb=$("btnFlag");
+  if(isEssay){
+    $("qSection").textContent="Section C";
+    $("qTopic").textContent="Essay Writing";
+    $("qMarks").textContent="10 marks";
+    $("qNum").textContent="Essay (Item 56 of 56)";
+    var picks=document.querySelectorAll(".topicpick");
+    for(var p=0;p<picks.length;p++) picks[p].classList.toggle("sel", p===essayTopic);
+    fb.textContent = essayFlagged ? "🚩 Marked — tap to unmark" : "🚩 Mark for Review";
+    fb.classList.toggle("on", essayFlagged);
+    updateWordCount();
+  } else {
+    var q, topic, sec, marks, label;
+    if(current<35){ q=QA[current]; topic=A_TOPICS[Math.floor(current/5)]; sec="Section A — Aptitude"; marks="2 marks"; label="Question "+(current+1)+" of 55 · A"+(current+1); }
+    else { var bi=current-35; q=QB[bi]; topic=B_TOPICS[Math.floor(bi/5)]; sec="Section B — Communication"; marks="1 mark"; label="Question "+(current+1)+" of 55 · B"+(bi+1); }
+    $("qSection").textContent=sec;
+    $("qTopic").textContent=topic;
+    $("qMarks").textContent=marks;
+    $("qNum").textContent=label;
+    $("qText").textContent=q[0];
+    var ol=$("optList"); ol.innerHTML="";
+    q[1].forEach(function(opt,oi){
+      var b=document.createElement("button"); b.type="button";
+      b.className="opt"+(answers[current]===oi?" sel":"");
+      b.innerHTML='<span class="letter">'+LETTERS[oi]+'</span><span>'+esc(opt)+'</span>';
+      b.addEventListener("click",function(){ answers[current]=oi; renderQuestion(); });
+      ol.appendChild(b);
+    });
+    fb.textContent = flagged[current] ? "🚩 Marked — tap to unmark" : "🚩 Mark for Review";
+    fb.classList.toggle("on", flagged[current]);
+  }
+  $("btnPrev").disabled = current===0;
+  $("btnNext").textContent = current===55 ? "Next →" : "Next →";
+  $("btnNext").disabled = current===55;
+  refreshPalette();
+}
+function goTo(idx){ current=Math.max(0,Math.min(55,idx)); renderQuestion(); var card=$("qCard"); if(card && window.innerWidth<900) card.scrollIntoView({behavior:"smooth",block:"start"}); }
+function updateWordCount(){
+  var n=wordCount($("essayText").value), el=$("wordCount");
+  el.textContent=n+" words";
+  el.className="wc "+(n>=150 && n<=220 ? "good" : "low");
+  refreshPalette();
+}
+function fmtTime(s){ var m=Math.floor(s/60), ss=s%60; return (m<10?"0":"")+m+":"+(ss<10?"0":"")+ss; }
+function startTimer(){
+  timerInt=setInterval(function(){
+    timeLeft--;
+    var t=$("timer"); t.textContent=fmtTime(Math.max(0,timeLeft));
+    t.classList.toggle("low", timeLeft<600);
+    if(timeLeft<=0){ clearInterval(timerInt); showToast("⏰ Time khatam! Exam auto-submit ho gaya.", true); finishExam(true); }
+  },1000);
+}
+function startExam(){
+  $("screen-setup").classList.add("hidden");
+  $("screen-result").classList.add("hidden");
+  $("screen-exam").classList.remove("hidden");
+  examRunning=true; submitted=false; current=0; timeLeft=90*60;
+  $("timer").textContent="90:00"; $("timer").classList.remove("low");
+  buildPalette(); buildTopics(); renderQuestion(); startTimer();
+  window.scrollTo(0,0);
+  showToast("Exam shuru! All the best, Yash 💪", false);
+}
+
+/* ================= SUBMIT & RESULT ================= */
+function openSubmit(){
+  var att=answeredCount();
+  $("submitCounts").innerHTML="<strong>Attempted:</strong> "+att+" / "+TOTAL_ITEMS+"<br><strong>Unattempted:</strong> "+(TOTAL_ITEMS-att)+"<br><strong>Marked for review:</strong> "+(flagged.filter(Boolean).length + (essayFlagged?1:0))+"<br><strong>Tab switches:</strong> "+tabSwitches+"<br><strong>Time left:</strong> "+fmtTime(Math.max(0,timeLeft));
+  $("submitModal").classList.remove("hidden");
+}
+function finishExam(auto){
+  if(submitted) return;
+  submitted=true; examRunning=false;
+  clearInterval(timerInt);
+  $("submitModal").classList.add("hidden");
+  if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function(){});
+  var aScore=0,aRight=0,bScore=0,bRight=0,i;
+  for(i=0;i<35;i++) if(answers[i]===QA[i][2]){aScore+=2;aRight++;}
+  for(i=0;i<20;i++) if(answers[35+i]===QB[i][2]){bScore+=1;bRight++;}
+  var total=aScore+bScore, pct=Math.round(total/90*100);
+  $("scoreA").textContent=aScore+" / 70";
+  $("scoreADetail").textContent=aRight+" / 35 correct";
+  $("scoreB").textContent=bScore+" / 20";
+  $("scoreBDetail").textContent=bRight+" / 20 correct";
+  $("scoreTotal").textContent=total+" / 90";
+  $("scorePct").textContent=pct+"% scored (essay pending)";
+  var msg;
+  if(pct>=80) msg="🔥 Zabardast bro! "+pct+"% — exam-ready performance. Essay evaluate hote hi final /100 milega.";
+  else if(pct>=60) msg="👍 Achha kiya bro — "+pct+"%. Neeche review me galtiyan dekh lo, wahi topics phir se revise kar lo.";
+  else if(pct>=40) msg="🙂 "+pct+"% aaya hai. Koi baat nahi — neeche har question ka explanation diya hai, ek-ek karke padh lo.";
+  else msg="💪 "+pct+"% — shuruaat yahi se hoti hai bro. Review mode me har answer ke saath explanation hai; pehle wo padho, phir retake karo.";
+  if(auto) msg="⏰ Time khatam hone par auto-submit hua. "+msg;
+  $("resultMsg").textContent=msg;
+  $("summaryLine").innerHTML="Attempted: <strong>"+answeredCount()+" / "+TOTAL_ITEMS+"</strong> · Tab switches recorded: <strong>"+tabSwitches+"</strong> · Time used: <strong>"+fmtTime(90*60-Math.max(0,timeLeft))+"</strong>";
+  $("essayTopicShown").textContent = essayTopic>=0 ? ESSAY_TOPICS[essayTopic] : "(koi topic choose nahi kiya)";
+  var et=$("essayText").value;
+  $("essayWcShown").textContent=wordCount(et);
+  $("essayShown").textContent = et.trim() ? et : "(No essay written)";
+  buildReview(aRight,bRight);
+  $("screen-exam").classList.add("hidden");
+  $("screen-setup").classList.add("hidden");
+  $("screen-result").classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+function buildReview(){
+  var rl=$("reviewList"); rl.innerHTML="";
+  function item(secLabel, qLabel, topic, q, userAns){
+    var div=document.createElement("div"); div.className="reviewitem";
+    var correct = userAns===q[2];
+    var userTxt = userAns===null ? "Not attempted" : "("+LETTERS[userAns]+") "+q[1][userAns];
+    var cls = userAns===null ? "" : (correct ? "right" : "wrong");
+    var mark = userAns===null ? "⚪" : (correct ? "✅" : "❌");
+    div.innerHTML='<div class="rq">'+mark+" "+qLabel+" · "+esc(topic)+" · "+secLabel+'</div>'+
+      '<div style="margin:.3em 0">'+esc(q[0])+'</div>'+
+      '<div class="ansline '+cls+'">Your answer: '+esc(userTxt)+'</div>'+
+      '<div class="ansline right">Correct answer: ('+LETTERS[q[2]]+") "+esc(q[1][q[2]])+'</div>'+
+      '<div class="expl"><strong>Explanation:</strong> '+esc(q[3])+'</div>';
+    return div;
+  }
+  var h=document.createElement("h3"); h.textContent="Section A — Aptitude (2 marks each)"; rl.appendChild(h);
+  for(var i=0;i<35;i++) rl.appendChild(item("Section A","A"+(i+1),A_TOPICS[Math.floor(i/5)],QA[i],answers[i]));
+  h=document.createElement("h3"); h.textContent="Section B — Communication (1 mark each)"; h.style.marginTop="20px"; rl.appendChild(h);
+  for(var j=0;j<20;j++) rl.appendChild(item("Section B","B"+(j+1),B_TOPICS[Math.floor(j/5)],QB[j],answers[35+j]));
+}
+
+/* ================= EVENTS ================= */
+$("btnEnable").addEventListener("click",function(){ requestMedia(false); });
+$("btnExamEnable").addEventListener("click",function(){ requestMedia(true); });
+$("toast").addEventListener("click",function(){ $("toast").classList.add("hidden"); clearTimeout(toastTimer); });
+$("btnFullscreen").addEventListener("click",function(){
+  if(document.fullscreenElement){ document.exitFullscreen(); }
+  else if(document.documentElement.requestFullscreen){ document.documentElement.requestFullscreen().catch(function(){}); }
+});
+$("btnStart").addEventListener("click",startExam);
+$("btnPrev").addEventListener("click",function(){ goTo(current-1); });
+$("btnNext").addEventListener("click",function(){ goTo(current+1); });
+$("btnClear").addEventListener("click",function(){ if(current<55){ answers[current]=null; renderQuestion(); } });
+$("btnFlag").addEventListener("click",function(){
+  if(current===55) essayFlagged=!essayFlagged; else flagged[current]=!flagged[current];
+  renderQuestion();
+});
+$("tabA").addEventListener("click",function(){ goTo(0); });
+$("tabB").addEventListener("click",function(){ goTo(35); });
+$("tabC").addEventListener("click",function(){ goTo(55); });
+$("essayText").addEventListener("input",updateWordCount);
+$("btnSubmitTop").addEventListener("click",openSubmit);
+$("btnSubmitSide").addEventListener("click",openSubmit);
+$("btnCancelSubmit").addEventListener("click",function(){ $("submitModal").classList.add("hidden"); });
+$("btnConfirmSubmit").addEventListener("click",function(){ finishExam(false); });
+$("btnRetake").addEventListener("click",function(){
+  answers=[]; flagged=[];
+  for(var i=0;i<MCQ_COUNT;i++){answers.push(null);flagged.push(false);}
+  essayFlagged=false; essayTopic=-1; tabSwitches=0; $("tabCount").textContent="0";
+  $("essayText").value="";
+  $("screen-result").classList.add("hidden");
+  $("screen-setup").classList.remove("hidden");
+  updateStartBtn();
+  window.scrollTo(0,0);
+});
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden && examRunning && !submitted){
+    tabSwitches++; $("tabCount").textContent=tabSwitches;
+    showToast("⚠ Warning! Tab switch count ho gaya hai — total: "+tabSwitches+". Exam tab pe hi raho!", true);
+  }
+});
+window.addEventListener("blur",function(){
+  if(!examRunning || submitted) return;
+  var now=Date.now();
+  if(now-lastBlurAt<800) return;
+  lastBlurAt=now;
+  if(document.hidden) return;
+  tabSwitches++; $("tabCount").textContent=tabSwitches;
+  showToast("⚠ Warning! Window se bahar gaye — tab switches: "+tabSwitches, true);
+});
+</script>
+</body>
+</html>
